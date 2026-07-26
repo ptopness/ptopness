@@ -99,6 +99,17 @@ Brings the Orion Sleep mattress topper into Apple HomeKit. A Hubitat driver plus
 
 <table>
 <tr>
+<td width="300"><a href="https://github.com/topness-msft/tempra"><img src="screens/tempra.png" alt="Tempra" width="280"></a></td>
+<td>
+<h3>Tempra &nbsp; <a href="https://github.com/topness-msft/tempra"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
+<br>
+An offline-first PWA for tracking hot flashes and menopause symptoms, built for the case that actually matters: 3am, in the dark, on a phone with one bar. One tap logs a flash; intensity, nine symptoms, a note and a finger sketch are all optional and editable later. Also logs from Siri, an iOS Shortcut, or the bedside button that starts the bed cooling — and exports the lot as CSV or JSON. Fastify + SQLite on Fly.io, replicated with Litestream.
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="300" align="center">☀️<br><br><strong>Hubitat</strong></td>
 <td>
 <h3>Hubitat Solar Shade Controller &nbsp; <a href="https://github.com/topness-msft/hubitat-solar-shade-controller"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
