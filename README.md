@@ -18,12 +18,35 @@ Live audience engagement — physics-animated polling where votes become glowing
 
 <table>
 <tr>
+<td width="300"><a href="https://mcpstation.io"><img src="screens/mcpstation-live.png" alt="MCP Station" width="280"></a></td>
+<td>
+<h3><a href="https://mcpstation.io">MCP Station</a></h3>
+<sup>🌐 Live</sup>
+<br><br>
+MCP servers and plugins that mirror real enterprise work data — HR, CRM, invoices, and IT ticketing. Read and write. No auth, no setup. Paste a URL into Copilot Studio, Claude, Cursor, or ChatGPT and test ideas fast.
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="300"><a href="https://replaylane.com"><img src="screens/replaylane.png" alt="ReplayLane" width="280"></a></td>
 <td>
 <h3><a href="https://replaylane.com">ReplayLane</a></h3>
 <sup>🔒 Private Beta</sup>
 <br><br>
 Turn any screen recording into an interactive click-through demo. Upload a video and get a shareable HTML simulation — viewers click through each step at their own pace. Great for product walkthroughs, training, and docs.
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="300"><a href="https://github.com/topness-msft/callwright"><img src="screens/callwright.png" alt="Callwright" width="280"></a></td>
+<td>
+<h3>Callwright &nbsp; <a href="https://github.com/topness-msft/callwright"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
+<br>
+A voice agent that places real phone calls on my behalf, shaped by an LLM's direction and grounding. Ask your assistant to "book a table for four Friday at 7," "confirm the repair appointment in my calendar," or "call this shop and ask if they have it in stock," and it makes the call — disclosing that it's an AI, negotiating only within bounds I set, never fabricating, and reporting back. It can even <strong>book a reservation in a language I don't speak</strong>: English and Japanese out of the box, with any other language added on the fly (translated prompt + a native voice). Built on Retell and exposed as a hosted <strong>MCP server</strong>, so any assistant (Claude, ChatGPT, Copilot) can drive it; it learns the details it was missing from each call and re-dials an unanswered call once.
 </td>
 </tr>
 </table>
@@ -115,17 +138,6 @@ An offline-first PWA for tracking hot flashes and menopause symptoms, built for 
 <h3>Hubitat Solar Shade Controller &nbsp; <a href="https://github.com/topness-msft/hubitat-solar-shade-controller"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
 <br>
 Derived-sunlight automation for exterior shades. Combines solar position, Open-Meteo radiation, facade geometry, and dwell-gated hysteresis to safely control multiple one-way Somfy RTS/Bond shades.
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="300"><a href="https://github.com/topness-msft/callwright"><img src="screens/callwright.png" alt="Callwright" width="280"></a></td>
-<td>
-<h3>Callwright &nbsp; <a href="https://github.com/topness-msft/callwright"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
-<br>
-A voice agent that places real phone calls on my behalf, shaped by an LLM's direction and grounding. Ask your assistant to "book a table for four Friday at 7," "confirm the repair appointment in my calendar," or "call this shop and ask if they have it in stock," and it makes the call — disclosing that it's an AI, negotiating only within bounds I set, never fabricating, and reporting back. It can even <strong>book a reservation in a language I don't speak</strong>: English and Japanese out of the box, with any other language added on the fly (translated prompt + a native voice). Built on Retell and exposed as a hosted <strong>MCP server</strong>, so any assistant (Claude, ChatGPT, Copilot) can drive it; it learns the details it was missing from each call and re-dials an unanswered call once.
 </td>
 </tr>
 </table>
