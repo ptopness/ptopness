@@ -152,3 +152,14 @@ A self-hosted <strong>MCP server</strong> that books salon appointments through 
 </td>
 </tr>
 </table>
+
+<table>
+<tr>
+<td width="300"><a href="https://github.com/topness-msft/rtr-size-check"><img src="https://raw.githubusercontent.com/topness-msft/rtr-size-check/main/assets/rtr-size-check.png" alt="RTR Size Check" width="280"></a></td>
+<td>
+<h3>RTR Size Check &nbsp; <a href="https://github.com/topness-msft/rtr-size-check"><img src="https://img.shields.io/badge/repo-GitHub-181717?logo=github&logoColor=white" alt="GitHub" height="18"></a></h3>
+<br>
+A Chrome and Edge extension that shows real Rent the Runway size availability and scarcity directly on product grids.
+</td>
+</tr>
+</table>
