@@ -30,6 +30,18 @@ MCP servers and plugins that mirror real enterprise work data — HR, CRM, invoi
 
 <table>
 <tr>
+<td width="300"><a href="https://awaylane.com"><img src="screens/awaylane.png" alt="AwayLane" width="280"></a></td>
+<td>
+<h3><a href="https://awaylane.com">AwayLane</a></h3>
+<sup>🌐 Live &nbsp; 🧪 Beta</sup>
+<br><br>
+Travel itineraries planned with your AI assistant through MCP. Keep shared day-by-day plans, maps, and booking details together, and save itinerary text and practical details for offline access.
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="300"><a href="https://replaylane.com"><img src="screens/replaylane.png" alt="ReplayLane" width="280"></a></td>
 <td>
 <h3><a href="https://replaylane.com">ReplayLane</a></h3>
