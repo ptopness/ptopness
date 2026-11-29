@@ -39,7 +39,7 @@ My approach is spec-driven, test-driven agentic engineering. I write the specs a
 <td width="300"><a href="https://loverefill.com"><img src="screens/loverefill.webp" alt="Love Refill keepsake on a phone: a handwritten note reading &quot;I love your laugh!&quot; above a paper-flower bouquet" width="280"></a></td>
 <td>
 <h3><a href="https://loverefill.com">Love Refill</a></h3>
-<sup>🌐 Live · ✨ New · ⏱️ First live version in 2 days</sup>
+<sup>🗓️ Launching December 2026 · ⏱️ First live version in 2 days</sup>
 <br><br>
 <b>Every note, opened one at a time.</b> A digital keepsake from everyone who loves them: typed or handwritten notes from family and friends, wherever they are, opened one by one.
 </td>
