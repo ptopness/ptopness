@@ -3,611 +3,635 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phil Topness — Projects</title>
+  <title>Phil Topness · AI product leader and builder</title>
+  <meta name="description" content="Phil Topness is an AI product leader at Microsoft and founder of CrowdHum, AwayLane and Love Refill. Products and agents built with spec-driven, test-driven agentic engineering and running in production.">
+  <link rel="canonical" href="https://topness.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f7">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://topness.com/">
+  <meta property="og:title" content="Phil Topness · I build with agentic engineering and prove it works">
+  <meta property="og:description" content="Founder of CrowdHum, AwayLane and Love Refill, each built part-time in weeks and running in production. Plus MCP servers, voice agents and home-lab hacks.">
+  <meta property="og:image" content="https://topness.com/screens/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --color-bg: #faf9f7;
-      --color-surface: #ffffff;
-      --color-text: #1a1a1a;
-      --color-text-secondary: #555;
-      --color-accent: #2a5a3a;
-      --color-accent-light: #e8f0eb;
-      --color-border: #e5e2dd;
-      --color-badge-live: #2a5a3a;
-      --color-badge-beta: #b8860b;
-      --color-badge-repo: #24292f;
-      --font-display: 'Source Sans 3', 'Segoe UI', sans-serif;
-      --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
-      --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.06);
-      --shadow-card-hover: 0 2px 8px rgba(0,0,0,0.06), 0 8px 30px rgba(0,0,0,0.10);
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --text-2: #555;
+      --accent: #2a5a3a;
+      --accent-soft: #e8f0eb;
+      --border: #e5e2dd;
+      --beta: #7a5a00;
+      --beta-soft: #fbf1d6;
+      --chip: #f1efeb;
+      --img-bg: #ebe8e3;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-hover: 0 2px 8px rgba(0,0,0,0.06), 0 8px 30px rgba(0,0,0,0.10);
       --radius: 10px;
+      --font: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141614;
+        --surface: #1c1f1d;
+        --text: #ecebe8;
+        --text-2: #b4b2ad;
+        --accent: #8fc7a0;
+        --accent-soft: #233328;
+        --border: #2e322f;
+        --beta: #f0cf72;
+        --beta-soft: #3a3220;
+        --chip: #262a27;
+        --img-bg: #232624;
+        --shadow: 0 1px 3px rgba(0,0,0,0.3);
+        --shadow-hover: 0 4px 20px rgba(0,0,0,0.45);
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: var(--font-body);
-      background: var(--color-bg);
-      color: var(--color-text);
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-    /* --- Grain overlay for texture --- */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 100;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Header ---------- */
+    header { padding: 72px 0 40px; }
+    .eyebrow {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 14px;
     }
-
-    .page-wrapper {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
+    header h1 { font-size: 2.9rem; font-weight: 700; line-height: 1.1; margin-bottom: 16px; }
+    .lede { font-size: 1.35rem; font-weight: 500; line-height: 1.45; max-width: 760px; margin-bottom: 18px; }
+    .intro { font-size: 1.08rem; font-weight: 400; color: var(--text-2); max-width: 720px; line-height: 1.7; }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: border-color .2s;
     }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-    /* --- Header --- */
-    header {
-      padding: 72px 0 48px;
-      border-bottom: 1px solid var(--color-border);
-      margin-bottom: 56px;
+    .proof {
+      margin-top: 36px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 0.95rem; color: var(--text-2);
     }
+    .proof strong { color: var(--text); font-weight: 600; }
 
-    header h1 {
-      font-family: var(--font-display);
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: var(--color-text);
-      margin-bottom: 12px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards;
+    /* ---------- Sections ---------- */
+    section { margin-top: 64px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h2 {
+      font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent);
     }
+    .section-note { font-size: 0.95rem; color: var(--text-2); }
 
-    header p {
-      font-size: 1.15rem;
-      font-weight: 300;
-      color: var(--color-text-secondary);
-      max-width: 600px;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.15s forwards;
+    /* How I build */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 20px;
+      counter-increment: step;
     }
-
-    header p a {
-      color: var(--color-accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+    .step::before {
+      content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;
     }
+    .step h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+    .step p { font-size: 0.95rem; color: var(--text-2); line-height: 1.55; }
 
-    /* --- Projects --- */
-    .projects-heading {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--color-accent);
-      margin-bottom: 32px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.3s forwards;
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); transition: box-shadow .3s ease;
+      display: flex; flex-direction: column;
     }
+    .card:hover { box-shadow: var(--shadow-hover); }
 
-    .project-card {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 0;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow-card);
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-      opacity: 0;
-      animation: fadeUp 0.5s ease forwards;
+    .shot {
+      position: relative; aspect-ratio: 16 / 10; background: var(--img-bg); overflow: hidden;
+      border: 0; padding: 0; width: 100%; display: block; cursor: zoom-in;
     }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+    .shot.contain img { object-fit: contain; object-position: center; }
+    .shot.center img { object-position: center; }
+    .shot.static { cursor: default; }
 
-    .project-card:hover {
-      box-shadow: var(--shadow-card-hover);
-      transform: translateY(-2px);
-    }
+    .body { padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+    .title { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+    .title a { color: inherit; text-decoration: none; }
+    .title a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+    .hook { font-size: 1.05rem; font-weight: 500; color: var(--text); line-height: 1.45; }
+    .desc { font-size: 0.97rem; color: var(--text-2); line-height: 1.65; }
+    .desc strong { color: var(--text); font-weight: 600; }
 
-    .project-card:nth-child(1) { animation-delay: 0.35s; }
-    .project-card:nth-child(2) { animation-delay: 0.42s; }
-    .project-card:nth-child(3) { animation-delay: 0.49s; }
-    .project-card:nth-child(4) { animation-delay: 0.56s; }
-    .project-card:nth-child(5) { animation-delay: 0.63s; }
-    .project-card:nth-child(6) { animation-delay: 0.70s; }
-    .project-card:nth-child(7) { animation-delay: 0.77s; }
-    .project-card:nth-child(8) { animation-delay: 0.84s; }
-    .project-card:nth-child(9) { animation-delay: 0.91s; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag { font-size: 0.78rem; padding: 2px 9px; border-radius: 6px; background: var(--chip); color: var(--text-2); }
+    .tag.build { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .tag.wild { background: var(--beta-soft); color: var(--beta); font-weight: 600; }
 
-    .project-image {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #e8e6e1 0%, #d5d2cc 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .project-image .placeholder {
-      font-size: 3.5rem;
-      opacity: 0.35;
-      user-select: none;
-    }
-
-    .project-body {
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .project-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: var(--color-text);
-    }
-
-    .project-title a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1.5px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-
-    .project-title a:hover {
-      border-color: var(--color-accent);
-    }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; font-weight: 500; }
+    .links a { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .links a:hover { text-decoration: underline; }
+    .links svg { width: 14px; height: 14px; fill: currentColor; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 20px; white-space: nowrap;
     }
+    .badge.live { background: var(--accent-soft); color: var(--accent); }
+    .badge.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .badge.beta { background: var(--beta-soft); color: var(--beta); }
+    .badge.oss { background: var(--chip); color: var(--text-2); }
 
-    .badge-live {
-      background: var(--color-accent-light);
-      color: var(--color-badge-live);
-    }
+    /* Ventures: large horizontal cards */
+    .ventures { display: grid; gap: 24px; }
+    .ventures .card { display: grid; grid-template-columns: 1.1fr 1fr; }
+    .ventures .shot { aspect-ratio: auto; min-height: 300px; height: 100%; }
+    .ventures .body { padding: 30px 34px; justify-content: center; }
+    .ventures .title { font-size: 1.7rem; }
+    .ventures .hook { font-size: 1.15rem; }
 
-    .badge-live::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-badge-live);
-      display: inline-block;
-    }
+    /* Grids */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
-    .badge-beta {
-      background: #fdf6e3;
-      color: var(--color-badge-beta);
-    }
+    /* Placeholders */
+    .ph { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; }
+    .ph-sun { background: linear-gradient(180deg, #dfeaf3 0%, #f4ede0 100%); }
+    .ph-sun svg { width: 78%; height: auto; }
 
-    .badge-repo {
-      background: var(--color-badge-repo);
-      color: #fff;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .badge-repo:hover { opacity: 0.8; }
-
-    .badge-repo svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
-    }
-
-    .badge-npm {
-      background: #cb3837;
-      color: #fff;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .badge-npm:hover { opacity: 0.8; }
-
-    .badge-npm svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
-    }
-
-    .project-description {
-      font-size: 0.975rem;
-      font-weight: 400;
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-    }
-
-    .project-description strong {
-      color: var(--color-text);
-      font-weight: 600;
-    }
-
-    /* --- Footer --- */
+    /* Footer */
     footer {
-      margin-top: 48px;
-      padding: 32px 0;
-      border-top: 1px solid var(--color-border);
-      text-align: center;
-      color: var(--color-text-secondary);
-      font-size: 0.85rem;
-      font-weight: 300;
+      margin-top: 72px; padding: 32px 0 48px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--text-2); font-size: 0.92rem;
     }
-
-    footer a {
-      color: var(--color-accent);
-      text-decoration: none;
-    }
-
+    footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* --- Responsive --- */
-    @media (max-width: 768px) {
-      header { padding: 48px 0 36px; margin-bottom: 40px; }
-      header h1 { font-size: 2rem; }
-      header p { font-size: 1.05rem; }
-
-      .project-card {
-        grid-template-columns: 1fr;
-      }
-
-      .project-image { min-height: 200px; }
-      .project-body { padding: 20px 24px; }
-      .project-title { font-size: 1.25rem; }
-    }
-
-    /* --- Lightbox --- */
+    /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.86); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease;
+    }
+    .lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+
+    /* Entrance animation */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { animation: fadeUp .55s ease both; }
+      header .reveal:nth-child(2) { animation-delay: .06s; }
+      header .reveal:nth-child(3) { animation-delay: .12s; }
+      header .reveal:nth-child(4) { animation-delay: .18s; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     }
 
-    .lightbox.active {
-      opacity: 1;
-      visibility: visible;
+    /* Responsive */
+    @media (max-width: 820px) {
+      .ventures .card { grid-template-columns: 1fr; }
+      .ventures .shot { min-height: 0; aspect-ratio: 16 / 10; }
+      .ventures .body { padding: 22px 24px 24px; }
+      .grid, .steps { grid-template-columns: 1fr; }
     }
-
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 90vh;
-      border-radius: 8px;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
-      transform: scale(0.92);
-      transition: transform 0.3s ease;
-    }
-
-    .lightbox.active img {
-      transform: scale(1);
-    }
-
-    /* --- Animations --- */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @media (max-width: 560px) {
+      header { padding: 48px 0 28px; }
+      header h1 { font-size: 2.2rem; }
+      .lede { font-size: 1.15rem; }
+      .intro { font-size: 1rem; }
+      .body { padding: 18px 20px 20px; }
+      .ventures .title { font-size: 1.45rem; }
+      .wrap { padding: 0 16px; }
     }
   </style>
 </head>
 <body>
 
-<div class="lightbox" id="lightbox">
-  <img src="" alt="Zoomed screenshot" id="lightbox-img">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-npm" viewBox="0 0 780 250"><path d="M240 250h100v-50h100V0H240v250zM340 50h50v100h-50V50zM480 0v200h100V50h50v150h50V50h50v150h50V0H480zM0 200h100V50h50v150h50V0H0v200z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .9V18h16V6.4l-8 5.6-8-5.6zM5.6 6l6.4 4.5L18.4 6H5.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M5 3h8v8h-2V6.4l-7.3 7.3-1.4-1.4L9.6 5H5V3z"/></symbol>
+</svg>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <img src="" alt="" id="lightbox-img">
 </div>
 
-<div class="page-wrapper">
+<div class="wrap">
 
   <header>
-    <h1>Phil Topness</h1>
-    <p>I build tools at the intersection of AI, real-time data, and delightful UX — mostly to scratch my own itch, often ending up as something others can use too. Connect with me on <a href="https://www.linkedin.com/in/topness/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+    <div class="eyebrow reveal">Phil Topness</div>
+    <h1 class="reveal">I build with agentic engineering, prove it works, and help organizations adopt it at scale.</h1>
+    <p class="lede reveal">AI product leader at Microsoft. Founder of CrowdHum, AwayLane and Love Refill.</p>
+    <div class="reveal">
+      <p class="intro">By day I lead Cowork customer engagement strategy for Microsoft's Copilot &amp; Platform Ecosystem (CAPE) team: how we help the world's largest organizations go from trying Cowork to relying on it. On the side I found and ship products, each built part-time in weeks. I write the specs and tests, AI agents write and validate the code, and I own product direction and releases. Everything here runs in production or on my desk.</p>
+      <div class="contact">
+        <a class="btn primary" href="https://www.linkedin.com/in/topness/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:phil@topness.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>phil@topness.com</a>
+        <a class="btn" href="https://github.com/topness-msft" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="proof reveal">
+      <span><strong>CrowdHum</strong> used live at Microsoft Ignite 2026</span>
+      <span><strong>MCP Station</strong> used for hackathons, demos and training</span>
+      <span><strong>3 ventures</strong> shipped part-time in 2 days to 5 weeks each</span>
+    </div>
   </header>
 
-  <div class="projects-heading">Projects</div>
+  <main>
 
-  <!-- CrowdHum -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/crowdhum.png" alt="CrowdHum">
+  <!-- ===================== VENTURES ===================== -->
+  <section id="ventures" aria-labelledby="h-ventures">
+    <div class="section-head">
+      <h2 id="h-ventures">Ventures</h2>
+      <span class="section-note">Products I founded and run</span>
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://crowdhum.com">CrowdHum</a></span>
-        <span class="badge badge-live">Live</span>
-        <span class="badge badge-beta">Beta</span>
-      </div>
-      <p class="project-description">Live audience engagement — physics-animated polling where votes become glowing spheres, plus dynamic word clouds with AI clustering. No app install — scan a QR code and watch results materialize on screen. Built for speakers, facilitators, and storytellers.</p>
-    </div>
-  </div>
 
-  <!-- MCP Station -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/mcpstation-live.png" alt="MCP Station">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://mcpstation.io">MCP Station</a></span>
-        <span class="badge badge-live">Live</span>
-      </div>
-      <p class="project-description">MCP servers and plugins that mirror real enterprise work data — HR, CRM, invoices, and IT ticketing. Read and write. No auth, no setup. Paste a URL into Copilot Studio, Claude, Cursor, or ChatGPT and test ideas fast.</p>
-    </div>
-  </div>
+    <div class="ventures">
 
-  <!-- AwayLane -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/awaylane.png" alt="AwayLane">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://awaylane.com">AwayLane</a></span>
-        <span class="badge badge-live">Live</span>
-        <span class="badge badge-beta">Beta</span>
-      </div>
-      <p class="project-description">Travel itineraries planned with your AI assistant through MCP. Keep shared day-by-day plans, maps, and booking details together, and save itinerary text and practical details for offline access.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge CrowdHum screenshot">
+          <img src="screens/crowdhum.webp" width="1200" height="721" alt="CrowdHum presenter screen: audience votes appear as animated dots under each answer, with the phone voting view alongside">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://crowdhum.com">CrowdHum</a></h3>
+            <span class="badge live">Live</span><span class="badge beta">Beta</span>
+          </div>
+          <p class="hook">Live polling that shows the room thinking.</p>
+          <p class="desc">Votes animate on screen as they land, the presenter controls the reveal, AI merges similar answers, and a written brief arrives after the session. No app to install: the audience scans a QR code. Connects to Claude, ChatGPT and Microsoft Copilot.</p>
+          <div class="tags">
+            <span class="tag build">Built part-time in 4 weeks</span>
+            <span class="tag wild">Used at Microsoft Ignite</span>
+            <span class="tag">MCP</span><span class="tag">AI recap</span>
+          </div>
+          <div class="links"><a href="https://crowdhum.com">crowdhum.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
 
-  <!-- ReplayLane -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/replaylane.png" alt="ReplayLane">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://replaylane.com">ReplayLane</a></span>
-        <span class="badge badge-beta">Private Beta</span>
-      </div>
-      <p class="project-description">Turn any screen recording into an interactive click-through demo. Upload a video and get back a shareable HTML simulation — viewers click through each step at their own pace instead of watching a video. Perfect for product walkthroughs, training guides, and documentation.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge AwayLane screenshot">
+          <img src="screens/awaylane.webp" width="1200" height="750" alt="AwayLane trip view with a day-by-day itinerary, map and booking details">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://awaylane.com">AwayLane</a></h3>
+            <span class="badge live">Live</span><span class="badge beta">Beta</span>
+          </div>
+          <p class="hook">Plan a trip by talking to your AI assistant, then take it with you.</p>
+          <p class="desc">Plan with Claude, ChatGPT, Microsoft Copilot or your coding tools over MCP. Day-by-day plans, maps and bookings stay together, remain readable offline, and can be shared with your group.</p>
+          <div class="tags">
+            <span class="tag build">Built part-time in 5 weeks</span>
+            <span class="tag">MCP</span><span class="tag">Offline-ready</span><span class="tag">Usage telemetry</span>
+          </div>
+          <div class="links"><a href="https://awaylane.com">awaylane.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
 
-  <!-- Callwright -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/callwright.png" alt="Callwright">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title">Callwright</span>
-        <a class="badge badge-npm" href="https://www.npmjs.com/package/callwright">
-          <svg viewBox="0 0 780 250"><path d="M240 250h100v-50h100V0H240v250zM340 50h50v100h-50V50zM480 0v200h100V50h50v150h50V50h50v150h50V0H480zM0 200h100V50h50v150h50V0H0v200z"/></svg>
-          npm
-        </a>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/callwright">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">A voice agent that places real phone calls on my behalf, shaped by an LLM's direction and grounding. Ask your assistant to "book a table for four Friday at 7," "confirm the repair appointment in my calendar," or "call this shop and ask if they have it in stock," and it makes the call — disclosing that it's an AI, negotiating only within bounds I set, never fabricating, and reporting back. It can even <strong>book a reservation in a language I don't speak</strong>: English and Japanese out of the box, with any other language added on the fly (translated prompt + a native voice). Built on Retell and exposed as a hosted <strong>MCP server</strong>, so any assistant (Claude, ChatGPT, Copilot) can drive it; it learns the details it was missing from each call and re-dials an unanswered call once.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge Love Refill image">
+          <img src="screens/loverefill.webp" width="1200" height="750" alt="A phone showing a Love Refill keepsake &quot;For Mom&quot;, with a handwritten note reading &quot;I love your laugh!&quot; lifted above a paper-flower bouquet, next to the headline &quot;Every note, opened one at a time.&quot;">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://loverefill.com">Love Refill</a></h3>
+            <span class="badge live">Live</span><span class="badge beta">New</span>
+          </div>
+          <p class="hook">Every note, opened one at a time.</p>
+          <p class="desc">A digital keepsake from everyone who loves them. Gather typed or handwritten notes from family and friends, wherever they are, and the recipient opens them one by one.</p>
+          <div class="tags">
+            <span class="tag build">First live version in 2 days</span>
+            <span class="tag">Spec + test-driven</span>
+          </div>
+          <div class="links"><a href="https://loverefill.com">loverefill.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
 
-  <!-- KilnSense -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/kilnmonitor2.png" alt="KilnSense">
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://kilnsense.com">KilnSense</a></span>
-        <span class="badge badge-live">Live</span>
-        <span class="badge badge-beta">Beta</span>
-      </div>
-      <p class="project-description">Real-time kiln monitoring for ceramic artists at <a href="https://kilnsense.com" style="color: var(--color-accent);">kilnsense.com</a>. Sign in with your KilnAid account to track temperature, firing schedule, and kiln status from any browser.</p>
-    </div>
-  </div>
+  </section>
 
-  <!-- WordSync -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/wordsync.png" alt="WordSync">
+  <!-- ===================== HOW I BUILD ===================== -->
+  <section id="how" aria-labelledby="h-how">
+    <div class="section-head">
+      <h2 id="h-how">How I build</h2>
+      <span class="section-note">Spec-driven, test-driven agentic engineering</span>
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://wordsync.app">WordSync</a></span>
-        <span class="badge badge-live">Live</span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/wordsync">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
+    <div class="steps">
+      <div class="step">
+        <h3>I write the spec and the tests</h3>
+        <p>Product direction, acceptance criteria and test cases come first. They define "done" before any code exists.</p>
       </div>
-      <p class="project-description">An interactive German language learning tool that turns Deutsche Welle's slowly-spoken news into a tap-to-translate reading experience with word-by-word audio highlighting. Powered by Whisper + DeepL, updated daily via GitHub Actions, hosted entirely for free.</p>
+      <div class="step">
+        <h3>Agents build and validate</h3>
+        <p>AI agents pick up the issues, write the code and run the tests. I review, steer, and own every release decision.</p>
+      </div>
+      <div class="step">
+        <h3>Ship, observe, evolve</h3>
+        <p>Everything runs in production with monitoring and observability, and changes based on real usage telemetry.</p>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- AdoptionPulse -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/adoptionpulse.png" alt="AdoptionPulse">
+  <!-- ===================== AGENTS & MCP ===================== -->
+  <section id="agents" aria-labelledby="h-agents">
+    <div class="section-head">
+      <h2 id="h-agents">Agents &amp; MCP</h2>
+      <span class="section-note">Giving AI assistants real hands</span>
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://aka.ms/adoptionpulse">AdoptionPulse</a></span>
-        <span class="badge badge-live">Live</span>
-      </div>
-      <p class="project-description">An interactive AI adoption maturity assessment that guides organizations through a decision-tree questionnaire to evaluate their AI readiness across a three-phase model — Empower, Reshape, and Reinvent.</p>
-    </div>
-  </div>
+    <div class="grid">
 
-  <!-- FlightView -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/flightradar.png" alt="FlightView">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title">FlightView</span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/FlightView">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">A Raspberry Pi kiosk app that tracks aircraft overhead in real time using OpenSky Network data. Features two display themes — a vintage Solari split-flap board and a modern Heathrow-style signage — designed for 7″ and 10″ touchscreens.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge MCP Station screenshot">
+          <img src="screens/mcpstation.webp" width="1200" height="628" loading="lazy" alt="MCP Station catalog of ready-to-connect business data servers such as HR and expense reporting">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://mcpstation.io">MCP Station</a></h3>
+            <span class="badge live">Live</span>
+          </div>
+          <p class="hook">Realistic business data for building and testing AI agents.</p>
+          <p class="desc">Ready-to-connect, read-write sandboxes for HR, CRM, invoices and IT tickets. No sign-up and no setup: paste a URL into Claude, ChatGPT, Copilot Studio, Cursor or VS Code.</p>
+          <div class="tags">
+            <span class="tag wild">Used for hackathons &amp; training</span>
+            <span class="tag">MCP</span><span class="tag">Plugins</span>
+          </div>
+          <div class="links"><a href="https://mcpstation.io">mcpstation.io <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
 
-  <!-- TodoIQ -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/todoiq.png" alt="TodoIQ">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://github.com/topness-msft/TodoIQ">TodoIQ</a></span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/TodoIQ">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">A local AI-powered task manager that scans Microsoft 365 (Teams chats, meetings, flagged emails) to surface actionable to-dos. Runs as a system-tray app on Windows with a web dashboard, backed by Claude and WorkIQ MCP.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge Callwright image">
+          <img src="screens/callwright.webp" width="1200" height="920" loading="lazy" alt="Callwright chat: a request to call the dentist, the call in progress, and a confirmed appointment; language chips for English, Japanese and any language">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/callwright">Callwright</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">A voice agent that makes phone calls for you.</p>
+          <p class="desc">Ask your assistant to book a table or confirm an appointment and it places a real call: it says it's an AI, stays within the bounds you set, and reports back. It can even <strong>book in a language you don't speak</strong>.</p>
+          <div class="tags"><span class="tag">Retell</span><span class="tag">Hosted MCP server</span><span class="tag">Any language</span></div>
+          <div class="links">
+            <a href="https://github.com/topness-msft/callwright"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a>
+            <a href="https://www.npmjs.com/package/callwright"><svg aria-hidden="true" style="width:20px"><use href="#i-npm"/></svg>npm</a>
+          </div>
+        </div>
+      </article>
 
-  <!-- OrionSleep -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/orionsleep.png" alt="OrionSleep">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://github.com/topness-msft/orionsleep">OrionSleep</a></span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/orionsleep">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">Brings the Orion Sleep mattress topper into Apple HomeKit. A Hubitat driver plus Postman collection that reverse-engineer the bed's API for temperature and thermal-relief ("hot flash") control — so a physical button can warm, cool, or trigger relief on either side of the bed.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot contain" data-zoom aria-label="Enlarge SalonRunner MCP screenshot">
+          <img src="screens/salonrunner.webp" width="480" height="444" loading="lazy" alt="SalonRunner MCP consent screen asking for salon id, username and password">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/salonrunner-mcp">SalonRunner MCP</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">Book a haircut by asking your assistant.</p>
+          <p class="desc">A remote connector for claude.ai that finds real availability with your usual stylist and books or cancels for you. You sign in on a consent screen, credentials are encrypted into the token, and one deployment serves any salon on SalonRunner.</p>
+          <div class="tags"><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Reverse-engineered API</span></div>
+          <div class="links">
+            <a href="https://github.com/topness-msft/salonrunner-mcp"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a>
+            <a href="https://www.npmjs.com/package/salonrunner-mcp"><svg aria-hidden="true" style="width:20px"><use href="#i-npm"/></svg>npm</a>
+          </div>
+        </div>
+      </article>
 
-  <!-- Tempra -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/tempra.png" alt="Tempra">
-    </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://github.com/topness-msft/tempra">Tempra</a></span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/tempra">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">An offline-first PWA for tracking hot flashes and menopause symptoms, built for the case that actually matters: 3am, in the dark, on a phone with one bar. One tap logs a flash; intensity, nine symptoms, a note and a finger sketch are all optional and editable later. Also logs from Siri, an iOS Shortcut, or the bedside button that starts the bed cooling — and exports the lot as CSV or JSON. Fastify + SQLite on Fly.io, replicated with Litestream.</p>
-    </div>
-  </div>
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge TodoIQ screenshot">
+          <img src="screens/todoiq.webp" width="1200" height="716" loading="lazy" alt="TodoIQ My Day view listing tasks found in Microsoft 365, with a task detail pane">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/TodoIQ">TodoIQ</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">The to-dos hiding in your Microsoft 365, found for you.</p>
+          <p class="desc">Scans Teams chats, meetings and flagged email to surface actionable tasks. Runs as a Windows tray app with a web dashboard.</p>
+          <div class="tags"><span class="tag">Claude</span><span class="tag">WorkIQ MCP</span><span class="tag">Microsoft 365</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/TodoIQ"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
 
-  <!-- Hubitat Solar Shade Controller -->
-  <div class="project-card">
-    <div class="project-image">
-      <div class="placeholder">☀️</div>
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://github.com/topness-msft/hubitat-solar-shade-controller">Hubitat Solar Shade Controller</a></span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/hubitat-solar-shade-controller">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">Derived-sunlight automation for exterior shades. Combines solar position, Open-Meteo radiation, facade geometry, and dwell-gated hysteresis to safely control multiple one-way Somfy RTS/Bond shades.</p>
-    </div>
-  </div>
+  </section>
 
-  <!-- SalonRunner MCP -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="screens/salonrunner.png" alt="SalonRunner MCP">
+  <!-- ===================== PRODUCTS & TOOLS ===================== -->
+  <section id="tools" aria-labelledby="h-tools">
+    <div class="section-head">
+      <h2 id="h-tools">Products &amp; tools</h2>
+      <span class="section-note">Live apps for specific jobs</span>
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title">SalonRunner MCP</span>
-        <a class="badge badge-npm" href="https://www.npmjs.com/package/salonrunner-mcp">
-          <svg viewBox="0 0 780 250"><path d="M240 250h100v-50h100V0H240v250zM340 50h50v100h-50V50zM480 0v200h100V50h50v150h50V50h50v150h50V0H480zM0 200h100V50h50v150h50V0H0v200z"/></svg>
-          npm
-        </a>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/salonrunner-mcp">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">A self-hosted <strong>MCP server</strong> that books salon appointments through SalonRunner — the booking system my hair salon uses. Ask your assistant to "find a haircut next Tuesday with my usual stylist" or "cancel my Friday appointment," and it lists services and stylists, finds real availability, and books or cancels on my behalf. It reverse-engineers the SalonRunner client API and is exposed to <strong>claude.ai</strong> as a remote connector — you sign in with your salon login on a consent screen, your credentials are encrypted into the token (so authorization survives scale-to-zero), and one deployment can serve any salon on SalonRunner.</p>
-    </div>
-  </div>
+    <div class="grid">
 
-  <!-- RTR Size Check -->
-  <div class="project-card">
-    <div class="project-image">
-      <img src="https://raw.githubusercontent.com/topness-msft/rtr-size-check/main/assets/rtr-size-check.png" alt="RTR Size Check">
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge ReplayLane screenshot">
+          <img src="screens/replaylane.webp" width="1200" height="722" loading="lazy" alt="ReplayLane landing page: turn a screen recording into an interactive demo">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://replaylane.com">ReplayLane</a></h3>
+            <span class="badge beta">Private beta</span>
+          </div>
+          <p class="hook">Turn a screen recording into a click-through demo.</p>
+          <p class="desc">Upload a video and get back a shareable HTML simulation that viewers click through at their own pace. For product walkthroughs, training and docs.</p>
+          <div class="links"><a href="https://replaylane.com">replaylane.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge KilnSense screenshot">
+          <img src="screens/kilnsense.webp" width="1128" height="756" loading="lazy" alt="KilnSense firing view showing 850 degrees, segment progress and time remaining">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://kilnsense.com">KilnSense</a></h3>
+            <span class="badge live">Live</span><span class="badge beta">Beta</span>
+          </div>
+          <p class="hook">Watch your kiln fire from anywhere.</p>
+          <p class="desc">Real-time temperature, firing schedule and kiln status for ceramic artists. Sign in with your KilnAid account and follow along from any browser.</p>
+          <div class="links"><a href="https://kilnsense.com">kilnsense.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge WordSync screenshot">
+          <img src="screens/wordsync.webp" width="1200" height="723" loading="lazy" alt="WordSync player with a German news transcript and audio controls">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://wordsync.app">WordSync</a></h3>
+            <span class="badge live">Live</span><span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">Learn German from the daily news, one word at a time.</p>
+          <p class="desc">Deutsche Welle's slowly-spoken news with word-by-word audio highlighting and tap-to-translate. Updated daily and hosted entirely for free.</p>
+          <div class="tags"><span class="tag">Whisper</span><span class="tag">DeepL</span><span class="tag">GitHub Actions</span></div>
+          <div class="links">
+            <a href="https://wordsync.app">wordsync.app <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="https://github.com/topness-msft/wordsync"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge AdoptionPulse screenshot">
+          <img src="screens/adoptionpulse.webp" width="1200" height="724" loading="lazy" alt="AdoptionPulse results page showing a transformation pattern and recommended actions">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://aka.ms/adoptionpulse">AdoptionPulse</a></h3>
+            <span class="badge live">Live</span>
+          </div>
+          <p class="hook">Where is your organization on its AI journey?</p>
+          <p class="desc">A decision-tree assessment of AI readiness across three phases: Empower, Reshape and Reinvent. Comes out of my AI adoption work at Microsoft.</p>
+          <div class="tags"><span class="tag">AI adoption</span><span class="tag">Microsoft</span></div>
+          <div class="links"><a href="https://aka.ms/adoptionpulse">aka.ms/adoptionpulse <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+
     </div>
-    <div class="project-body">
-      <div class="project-title-row">
-        <span class="project-title"><a href="https://github.com/topness-msft/rtr-size-check">RTR Size Check</a></span>
-        <a class="badge badge-repo" href="https://github.com/topness-msft/rtr-size-check">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Repo
-        </a>
-      </div>
-      <p class="project-description">A Chrome and Edge extension that shows real Rent the Runway size availability and scarcity directly on product grids.</p>
+  </section>
+
+  <!-- ===================== HOME LAB ===================== -->
+  <section id="lab" aria-labelledby="h-lab">
+    <div class="section-head">
+      <h2 id="h-lab">Home lab</h2>
+      <span class="section-note">Itches I scratched for my own house</span>
     </div>
-  </div>
+    <div class="grid">
+
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge FlightView screenshot">
+          <img src="screens/flightview.webp" width="1200" height="698" loading="lazy" alt="FlightView overhead-flight board showing a Frontier flight from IAH to DEN">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/FlightView">FlightView</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">What's that plane overhead?</p>
+          <p class="desc">A Raspberry Pi kiosk that tracks aircraft overhead in real time, styled as a vintage Solari split-flap board or modern Heathrow signage, for 7″ and 10″ touchscreens.</p>
+          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">OpenSky Network</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/FlightView"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot" data-zoom aria-label="Enlarge Tempra image">
+          <img src="screens/tempra.webp" width="1200" height="760" loading="lazy" alt="Two Tempra phone screens: a quick log form with intensity, and an overnight history">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/tempra">Tempra</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">Built for 3am, in the dark, on a phone with one bar.</p>
+          <p class="desc">An offline-first app for tracking hot flashes and menopause symptoms. One tap logs a flash; everything else is optional and editable later. Also logs from Siri, an iOS Shortcut, or the bedside button that starts the bed cooling through OrionSleep.</p>
+          <div class="tags"><span class="tag">PWA</span><span class="tag">Fastify</span><span class="tag">SQLite + Litestream</span><span class="tag">Fly.io</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/tempra"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot contain" data-zoom aria-label="Enlarge OrionSleep image" style="background:#7d8079">
+          <img src="screens/orionsleep.webp" width="640" height="640" loading="lazy" alt="OrionSleep temperature dial set to cool to 74 degrees">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/orionsleep">OrionSleep</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">A smart mattress topper, now in Apple HomeKit.</p>
+          <p class="desc">Reverse-engineers the Orion Sleep API so a physical button can warm, cool, or trigger thermal relief on either side of the bed. Pairs with Tempra, which logs each press.</p>
+          <div class="tags"><span class="tag">Hubitat driver</span><span class="tag">HomeKit</span><span class="tag">Postman</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/orionsleep"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot static" aria-hidden="true">
+          <div class="ph ph-sun">
+            <svg viewBox="0 0 400 250">
+              <path d="M30 210 Q200 -10 370 210" fill="none" stroke="#c9a54a" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="120" cy="88" r="20" fill="#f2c14e"/>
+              <g stroke="#f2c14e" stroke-width="3" stroke-linecap="round">
+                <line x1="120" y1="56" x2="120" y2="48"/><line x1="120" y1="120" x2="120" y2="128"/>
+                <line x1="88" y1="88" x2="80" y2="88"/><line x1="152" y1="88" x2="160" y2="88"/>
+                <line x1="97" y1="65" x2="91" y2="59"/><line x1="143" y1="111" x2="149" y2="117"/>
+                <line x1="143" y1="65" x2="149" y2="59"/><line x1="97" y1="111" x2="91" y2="117"/>
+              </g>
+              <line x1="137" y1="104" x2="268" y2="172" stroke="#e0a830" stroke-width="2"/>
+              <rect x="268" y="100" width="90" height="110" fill="#d7d2c8"/>
+              <rect x="276" y="112" width="74" height="60" fill="#9fb7c9"/>
+              <rect x="276" y="112" width="74" height="34" fill="#5f6f7c"/>
+              <g stroke="#4b5862" stroke-width="1"><line x1="276" y1="120" x2="350" y2="120"/><line x1="276" y1="128" x2="350" y2="128"/><line x1="276" y1="136" x2="350" y2="136"/></g>
+              <line x1="20" y1="210" x2="380" y2="210" stroke="#a39d92" stroke-width="2"/>
+              <path d="M222 210 A46 46 0 0 0 214 186" fill="none" stroke="#6d675d" stroke-width="1.5"/>
+              <text x="200" y="232" font-family="sans-serif" font-size="12" fill="#6d675d">sun angle</text>
+            </svg>
+          </div>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/hubitat-solar-shade-controller">Solar Shade Controller</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">Shades that know where the sun is.</p>
+          <p class="desc">Combines solar position, Open-Meteo radiation and the geometry of each facade to decide when sun is actually hitting a window, then drives one-way Somfy RTS shades without flapping up and down.</p>
+          <div class="tags"><span class="tag">Hubitat</span><span class="tag">Open-Meteo</span><span class="tag">Somfy RTS / Bond</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/hubitat-solar-shade-controller"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <button class="shot center" data-zoom aria-label="Enlarge RTR Size Check screenshot">
+          <img src="screens/rtr.webp" width="1200" height="642" loading="lazy" alt="Rent the Runway product grid with size availability chips added under each dress">
+        </button>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title"><a href="https://github.com/topness-msft/rtr-size-check">RTR Size Check</a></h3>
+            <span class="badge oss">Open source</span>
+          </div>
+          <p class="hook">See what's actually available in your size.</p>
+          <p class="desc">A Chrome and Edge extension that shows real Rent the Runway size availability and scarcity directly on product grids, before you click in.</p>
+          <div class="tags"><span class="tag">Browser extension</span></div>
+          <div class="links"><a href="https://github.com/topness-msft/rtr-size-check"><svg aria-hidden="true"><use href="#i-gh"/></svg>Repo</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  </main>
 
   <footer>
-    <p><a href="https://github.com/topness-msft">github.com/topness-msft</a> &middot; <a href="https://www.linkedin.com/in/topness/">linkedin.com/in/topness</a></p>
+    <span>Phil Topness · Ashburn, Virginia</span>
+    <nav aria-label="Contact">
+      <a href="https://www.linkedin.com/in/topness/">LinkedIn</a>
+      <a href="mailto:phil@topness.com">phil@topness.com</a>
+      <a href="https://github.com/topness-msft">GitHub</a>
+    </nav>
   </footer>
 
 </div>
@@ -615,19 +639,27 @@
 <script>
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
+  let opener = null;
 
-  document.querySelectorAll('.project-image img').forEach(img => {
-    img.addEventListener('click', () => {
+  document.querySelectorAll('[data-zoom]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
+      opener = btn;
       lightbox.classList.add('active');
+      lightbox.tabIndex = -1;
+      lightbox.focus();
     });
   });
 
-  lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') lightbox.classList.remove('active');
-  });
+  function close() {
+    if (!lightbox.classList.contains('active')) return;
+    lightbox.classList.remove('active');
+    if (opener) opener.focus();
+  }
+  lightbox.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 </script>
 
 </body>
