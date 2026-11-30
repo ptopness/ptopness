@@ -51,7 +51,7 @@ My approach is spec-driven, test-driven agentic engineering. I write the specs a
 | Project | What it does | Stack |
 |---|---|---|
 | **[MCP Station](https://mcpstation.io)** · 🌐 Live | Read-write sandboxes of realistic business data (HR, CRM, invoices, IT tickets) for building and testing agents. No sign-up; paste a URL. Used for hackathons, demos and training. | MCP · plugins |
-| **[Callwright](https://github.com/topness-msft/callwright)** · [npm](https://www.npmjs.com/package/callwright) | A voice agent that makes real phone calls for you: discloses it's an AI, stays within your bounds, reports back, and can book in a language you don't speak. | Retell · hosted MCP server |
+| **[Callwright](https://github.com/topness-msft/callwright)** · [npm](https://www.npmjs.com/package/callwright) | An MCP that enables your agent to make and receive calls, and receive text messages. Runs on OpenAI's GPT-Live over its own Twilio number: answers callbacks, takes messages and reads texts like one-time codes. | OpenAI GPT-Live · Twilio · hosted MCP server |
 | **[SalonRunner MCP](https://github.com/topness-msft/salonrunner-mcp)** · [npm](https://www.npmjs.com/package/salonrunner-mcp) | Book or cancel a haircut by asking your assistant. Remote claude.ai connector with consent-screen sign-in; credentials are encrypted into the token. | MCP · OAuth · reverse-engineered API |
 | **[TodoIQ](https://github.com/topness-msft/TodoIQ)** | Surfaces the to-dos hiding in Teams chats, meetings and flagged email. Windows tray app plus web dashboard. | Claude · WorkIQ MCP |
 
