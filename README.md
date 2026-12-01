@@ -51,9 +51,9 @@ My approach is spec-driven, test-driven agentic engineering. I write the specs a
 | Project | What it does | Stack |
 |---|---|---|
 | **[MCP Station](https://mcpstation.io)** · 🌐 Live | Read-write sandboxes of realistic business data (HR, CRM, invoices, IT tickets) for building and testing agents. No sign-up; paste a URL. Used for hackathons, demos and training. | MCP · plugins |
-| **[Callwright](https://github.com/topness-msft/callwright)** · [npm](https://www.npmjs.com/package/callwright) | An MCP that enables your agent to make and receive calls, and receive text messages. Runs on OpenAI's GPT-Live over its own Twilio number: answers callbacks, takes messages and reads texts like one-time codes. | OpenAI GPT-Live · Twilio · hosted MCP server |
-| **[SalonRunner MCP](https://github.com/topness-msft/salonrunner-mcp)** · [npm](https://www.npmjs.com/package/salonrunner-mcp) | Book or cancel a haircut by asking your assistant. Remote claude.ai connector with consent-screen sign-in; credentials are encrypted into the token. | MCP · OAuth · reverse-engineered API |
-| **[TodoIQ](https://github.com/topness-msft/TodoIQ)** | Surfaces the to-dos hiding in Teams chats, meetings and flagged email. Windows tray app plus web dashboard. | Claude · WorkIQ MCP |
+| **[Callwright](https://github.com/ptopness/callwright)** · [npm](https://www.npmjs.com/package/callwright) | An MCP that enables your agent to make and receive calls, and receive text messages. Runs on OpenAI's GPT-Live over its own Twilio number: answers callbacks, takes messages and reads texts like one-time codes. | OpenAI GPT-Live · Twilio · hosted MCP server |
+| **[SalonRunner MCP](https://github.com/ptopness/salonrunner-mcp)** · [npm](https://www.npmjs.com/package/salonrunner-mcp) | Book or cancel a haircut by asking your assistant. Remote claude.ai connector with consent-screen sign-in; credentials are encrypted into the token. | MCP · OAuth · reverse-engineered API |
+| **[TodoIQ](https://github.com/ptopness/TodoIQ)** | Surfaces the to-dos hiding in Teams chats, meetings and flagged email. Windows tray app plus web dashboard. | Claude · WorkIQ MCP |
 
 ## 🧰 Products & tools
 
@@ -61,15 +61,15 @@ My approach is spec-driven, test-driven agentic engineering. I write the specs a
 |---|---|---|
 | **[ReplayLane](https://replaylane.com)** · 🔒 Private beta | Turns a screen recording into a shareable click-through HTML demo. | |
 | **[KilnSense](https://kilnsense.com)** · 🌐 Live | Real-time kiln monitoring for ceramic artists, using your KilnAid account. | |
-| **[WordSync](https://wordsync.app)** · 🌐 Live · [repo](https://github.com/topness-msft/wordsync) | Learn German from Deutsche Welle's slowly-spoken news with word-by-word audio highlighting and tap-to-translate. | Whisper · DeepL · GitHub Actions |
+| **[WordSync](https://wordsync.app)** · 🌐 Live · [repo](https://github.com/ptopness/wordsync) | Learn German from Deutsche Welle's slowly-spoken news with word-by-word audio highlighting and tap-to-translate. | Whisper · DeepL · GitHub Actions |
 | **[AdoptionPulse](https://aka.ms/adoptionpulse)** · 🌐 Live | AI readiness assessment across Empower, Reshape and Reinvent, from my AI adoption work at Microsoft. | |
 
 ## 🏠 Home lab
 
 | Project | What it does | Stack |
 |---|---|---|
-| **[FlightView](https://github.com/topness-msft/FlightView)** | Raspberry Pi kiosk showing aircraft overhead as a Solari split-flap board or Heathrow-style signage. | Raspberry Pi · OpenSky |
-| **[Tempra](https://github.com/topness-msft/tempra)** | Offline-first hot-flash and symptom tracker built for 3am, in the dark, on one bar. Logs from Siri, Shortcuts or a bedside button. | PWA · Fastify · SQLite + Litestream · Fly.io |
-| **[OrionSleep](https://github.com/topness-msft/orionsleep)** | Brings the Orion Sleep topper into HomeKit so a physical button can warm, cool or trigger thermal relief. Pairs with Tempra. | Hubitat · HomeKit |
-| **[Solar Shade Controller](https://github.com/topness-msft/hubitat-solar-shade-controller)** | Drives exterior shades from solar position, radiation and facade geometry, with hysteresis so they don't flap. | Hubitat · Open-Meteo · Somfy RTS / Bond |
-| **[RTR Size Check](https://github.com/topness-msft/rtr-size-check)** | Chrome/Edge extension showing real Rent the Runway size availability right on product grids. | Browser extension |
+| **[FlightView](https://github.com/ptopness/FlightView)** | Raspberry Pi kiosk showing aircraft overhead as a Solari split-flap board or Heathrow-style signage. | Raspberry Pi · OpenSky |
+| **[Tempra](https://github.com/ptopness/tempra)** | Offline-first hot-flash and symptom tracker built for 3am, in the dark, on one bar. Logs from Siri, Shortcuts or a bedside button. | PWA · Fastify · SQLite + Litestream · Fly.io |
+| **[OrionSleep](https://github.com/ptopness/orionsleep)** | Brings the Orion Sleep topper into HomeKit so a physical button can warm, cool or trigger thermal relief. Pairs with Tempra. | Hubitat · HomeKit |
+| **[Solar Shade Controller](https://github.com/ptopness/hubitat-solar-shade-controller)** | Drives exterior shades from solar position, radiation and facade geometry, with hysteresis so they don't flap. | Hubitat · Open-Meteo · Somfy RTS / Bond |
+| **[RTR Size Check](https://github.com/ptopness/rtr-size-check)** | Chrome/Edge extension showing real Rent the Runway size availability right on product grids. | Browser extension |
