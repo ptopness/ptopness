@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll from the repository root (main).
+# The pages are hand-written HTML. `include` forces /sms into the published
+# site so the privacy policy and terms are not dropped by an exclude rule.
+title: Phil Topness
+include:
+  - sms
