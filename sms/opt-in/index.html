@@ -136,6 +136,7 @@
       border: 1px solid var(--border);
       margin-top: 8px;
     }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .confirmation {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -174,6 +175,10 @@
       <p><strong>Program name:</strong> Phil Topness Personal Assistant Messages</p>
       <p>This page is only a way to choose text messages. It is not an account, a purchase, or a sign-up for a service. You can leave the box unchecked. SMS consent is completely optional and is not a condition or requirement of any service.</p>
 
+      <noscript>
+        <p>This form confirms your choice in the browser and needs JavaScript. To opt in without it, email <a href="mailto:privacy@topness.com">privacy@topness.com</a> with your name and mobile number. SMS consent is completely optional and is not a condition or requirement of any service.</p>
+      </noscript>
+
       <form id="opt-in-form" class="opt-in-card" method="post" action="/sms/opt-in/" novalidate>
         <div class="field">
           <label for="name">Name</label>
@@ -211,7 +216,7 @@
           </ul>
         </fieldset>
 
-        <button type="submit">Submit</button>
+        <button type="submit" id="submit-opt-in" disabled>Submit</button>
         <p class="hint">You can submit with the box unchecked. That choice does not opt you in, and nothing else depends on it.</p>
       </form>
 
@@ -254,6 +259,7 @@
     const nameInput = document.getElementById('name');
     const mobileInput = document.getElementById('mobile');
     const consentInput = document.getElementById('sms-consent');
+    const submitButton = document.getElementById('submit-opt-in');
 
     function setError(input, errorId, message) {
       const error = document.getElementById(errorId);
@@ -322,6 +328,8 @@
       form.hidden = false;
       consentInput.focus();
     });
+
+    submitButton.disabled = false;
   </script>
 </body>
 </html>
