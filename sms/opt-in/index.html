@@ -84,7 +84,7 @@
       font-size: 1.05rem;
       color: var(--text);
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--text-2);
       border-radius: 8px;
       padding: 10px 12px;
     }
@@ -219,6 +219,7 @@
         <div id="confirm-yes" hidden>
           <h2>You opted in to text messages</h2>
           <p><span id="confirm-name"></span> agreed to receive SMS text messages from <strong>Phil Topness Personal Assistant Messages</strong> at <span id="confirm-phone"></span>. That agreement is the checked box on this page. Submitting the form is not what opts you in.</p>
+          <p>This page shows that choice and does not store it. Email <a id="confirm-mail" href="mailto:privacy@topness.com">privacy@topness.com</a> with your name and mobile number so Phil can keep a copy. After he has that copy, he sends one confirmation text.</p>
           <p>These messages are occasional personal assistant notifications (call results, appointment confirmations, and replies to contacts). No marketing or promotional messages. Message frequency varies (low volume). Message and data rates may apply.</p>
           <p>Reply <strong>HELP</strong> for help, or email <a href="mailto:privacy@topness.com">privacy@topness.com</a>. Reply <strong>STOP</strong> to opt out at any time.</p>
           <p><strong>SMS consent is completely optional and is not a condition or requirement of any service.</strong></p>
@@ -299,6 +300,14 @@
 
       document.getElementById('confirm-name').textContent = name ? name + ', you' : 'You';
       document.getElementById('confirm-phone').textContent = phone;
+      const mail = document.getElementById('confirm-mail');
+      if (consent) {
+        const subject = 'SMS opt-in';
+        const body = (name || 'Name not given') + ' agrees to receive SMS text messages from Phil Topness Personal Assistant Messages at ' + (phone || 'number not given') + '.';
+        mail.href = 'mailto:privacy@topness.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      } else {
+        mail.href = 'mailto:privacy@topness.com';
+      }
       confirmYes.hidden = !consent;
       confirmNo.hidden = consent;
       form.hidden = true;
