@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS opt-in · Phil Topness</title>
+  <meta name="description" content="Opt in to Phil Topness Personal Assistant Messages. SMS consent is optional and is not a condition or requirement of any service.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://topness.com/sms/opt-in">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1a1a1a;
+      --text-2: #555;
+      --accent: #2a5a3a;
+      --accent-soft: #e8f0eb;
+      --border: #e5e2dd;
+      --danger: #8d2b22;
+      --font: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141614;
+        --surface: #1c1f1d;
+        --text: #ecebe8;
+        --text-2: #b4b2ad;
+        --accent: #8fc7a0;
+        --accent-soft: #233328;
+        --border: #2e322f;
+        --danger: #ffb4ab;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 56px 0 8px; }
+    .eyebrow {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 14px;
+    }
+    .eyebrow a { color: inherit; text-decoration: none; }
+    .eyebrow a:hover { text-decoration: underline; }
+    h1 { font-size: 2.4rem; font-weight: 700; line-height: 1.15; }
+    .standfirst { margin-top: 14px; font-size: 1.08rem; color: var(--text-2); }
+    main { padding-top: 8px; }
+    h2 { font-size: 1.28rem; font-weight: 600; margin: 2rem 0 0.6rem; line-height: 1.3; }
+    p, li { font-size: 1.05rem; }
+    p { margin: 0.75rem 0; }
+    .opt-in-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 22px 20px;
+      margin-top: 1.25rem;
+    }
+    fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+    .field { margin: 0 0 16px; }
+    .field label, legend {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    legend { padding: 0; }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      font: inherit;
+      font-size: 1.05rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    input[aria-invalid="true"] { border-color: var(--danger); }
+    .hint { margin: 6px 0 0; font-size: 0.95rem; color: var(--text-2); }
+    .error { margin: 6px 0 0; font-size: 0.95rem; font-weight: 600; color: var(--danger); }
+    .consent {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 16px 18px 14px;
+      margin: 4px 0 18px;
+    }
+    .consent legend { margin-bottom: 10px; }
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .check input {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: 0.3rem;
+      flex: 0 0 auto;
+      accent-color: var(--accent);
+    }
+    .check label { font-weight: 500; margin: 0; }
+    .optional { display: block; margin-top: 8px; font-weight: 700; }
+    .disclosures {
+      list-style: disc;
+      margin: 14px 0 0 1.25rem;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .disclosures li { margin: 0.45rem 0; }
+    button {
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--bg);
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .confirmation {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px 20px;
+      margin-top: 1.25rem;
+    }
+    .confirmation h2 { margin-top: 0; }
+    footer {
+      margin-top: 48px; padding: 28px 0 48px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--text-2); font-size: 0.92rem;
+    }
+    footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer a[aria-current="page"] { font-weight: 600; text-decoration: underline; }
+    @media (max-width: 560px) {
+      header { padding: 40px 0 4px; }
+      h1 { font-size: 2rem; }
+      .wrap { padding: 0 16px; }
+      .opt-in-card, .confirmation { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow"><a href="/">Phil Topness</a></p>
+      <h1>SMS opt-in</h1>
+      <p class="standfirst">Opt in to Phil Topness Personal Assistant Messages. Updated December 12, 2026.</p>
+    </header>
+
+    <main>
+      <p>Phil Topness runs this program as an individual.</p>
+      <p><strong>Program name:</strong> Phil Topness Personal Assistant Messages</p>
+      <p>This page is only a way to choose text messages. It is not an account, a purchase, or a sign-up for a service. You can leave the box unchecked. SMS consent is completely optional and is not a condition or requirement of any service.</p>
+
+      <form id="opt-in-form" class="opt-in-card" method="post" action="/sms/opt-in/" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile phone number</label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" spellcheck="false" aria-describedby="mobile-hint mobile-error">
+          <p class="hint" id="mobile-hint">Used only if you check the box below. Entering a number does not opt you in.</p>
+          <p class="error" id="mobile-error" hidden></p>
+        </div>
+
+        <fieldset class="consent">
+          <legend>SMS consent (optional)</legend>
+          <div class="check">
+            <input id="sms-consent" name="sms-consent" type="checkbox" value="yes" aria-describedby="sms-disclosures">
+            <label for="sms-consent">
+              By checking this box, I agree to receive SMS text messages from Phil Topness Personal Assistant Messages at the mobile number I enter.
+              <span class="optional">SMS consent is completely optional and is not a condition or requirement of any service.</span>
+            </label>
+          </div>
+          <ul class="disclosures" id="sms-disclosures">
+            <li><strong>Program name:</strong> Phil Topness Personal Assistant Messages</li>
+            <li><strong>Purpose:</strong> occasional personal assistant notifications (call results, appointment confirmations, and replies to contacts). No marketing or promotional messages.</li>
+            <li><strong>Message frequency varies</strong> (low volume).</li>
+            <li>Message and data rates may apply.</li>
+            <li>Reply <strong>HELP</strong> for help, or email <a href="mailto:privacy@topness.com">privacy@topness.com</a>. Reply <strong>STOP</strong> to opt out at any time.</li>
+            <li>
+              <a href="/sms/privacy/">Privacy Policy</a>
+              and
+              <a href="/sms/terms/">Terms of Service</a>
+            </li>
+          </ul>
+        </fieldset>
+
+        <button type="submit">Submit</button>
+        <p class="hint">You can submit with the box unchecked. That choice does not opt you in, and nothing else depends on it.</p>
+      </form>
+
+      <div id="confirmation" class="confirmation" hidden tabindex="-1" role="status">
+        <div id="confirm-yes" hidden>
+          <h2>You opted in to text messages</h2>
+          <p><span id="confirm-name"></span> agreed to receive SMS text messages from <strong>Phil Topness Personal Assistant Messages</strong> at <span id="confirm-phone"></span>. That agreement is the checked box on this page. Submitting the form is not what opts you in.</p>
+          <p>These messages are occasional personal assistant notifications (call results, appointment confirmations, and replies to contacts). No marketing or promotional messages. Message frequency varies (low volume). Message and data rates may apply.</p>
+          <p>Reply <strong>HELP</strong> for help, or email <a href="mailto:privacy@topness.com">privacy@topness.com</a>. Reply <strong>STOP</strong> to opt out at any time.</p>
+          <p><strong>SMS consent is completely optional and is not a condition or requirement of any service.</strong></p>
+          <p><a href="/sms/privacy/">Privacy Policy</a> and <a href="/sms/terms/">Terms of Service</a></p>
+        </div>
+        <div id="confirm-no" hidden>
+          <h2>You did not opt in</h2>
+          <p>The box was unchecked, so this submission is not consent to receive text messages. No messages will be sent because of it.</p>
+          <p><strong>SMS consent is completely optional and is not a condition or requirement of any service.</strong></p>
+        </div>
+        <button type="button" class="secondary" id="edit-choice">Change this choice</button>
+      </div>
+    </main>
+
+    <footer>
+      <span>Phil Topness</span>
+      <nav aria-label="SMS documents">
+        <a href="/">Home</a>
+        <a href="/sms/opt-in/" aria-current="page">SMS opt-in</a>
+        <a href="/sms/privacy/">Privacy Policy</a>
+        <a href="/sms/terms/">Terms of Service</a>
+        <a href="mailto:privacy@topness.com">privacy@topness.com</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('opt-in-form');
+    const confirmation = document.getElementById('confirmation');
+    const confirmYes = document.getElementById('confirm-yes');
+    const confirmNo = document.getElementById('confirm-no');
+    const nameInput = document.getElementById('name');
+    const mobileInput = document.getElementById('mobile');
+    const consentInput = document.getElementById('sms-consent');
+
+    function setError(input, errorId, message) {
+      const error = document.getElementById(errorId);
+      if (message) {
+        error.textContent = message;
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        error.textContent = '';
+        error.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function clearErrors() {
+      setError(nameInput, 'name-error', '');
+      setError(mobileInput, 'mobile-error', '');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const name = nameInput.value.trim();
+      const phone = mobileInput.value.trim();
+      const digits = phone.replace(/\D/g, '');
+      const consent = consentInput.checked;
+
+      if (consent) {
+        let invalid = false;
+        if (!name) {
+          setError(nameInput, 'name-error', 'Enter your name to opt in.');
+          invalid = true;
+        }
+        if (digits.length < 10 || digits.length > 15) {
+          setError(mobileInput, 'mobile-error', 'Enter a mobile phone number to opt in.');
+          invalid = true;
+        }
+        if (invalid) {
+          (name ? mobileInput : nameInput).focus();
+          return;
+        }
+      }
+
+      document.getElementById('confirm-name').textContent = name ? name + ', you' : 'You';
+      document.getElementById('confirm-phone').textContent = phone;
+      confirmYes.hidden = !consent;
+      confirmNo.hidden = consent;
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
+    });
+
+    document.getElementById('edit-choice').addEventListener('click', () => {
+      confirmation.hidden = true;
+      confirmYes.hidden = true;
+      confirmNo.hidden = true;
+      form.hidden = false;
+      consentInput.focus();
+    });
+  </script>
+</body>
+</html>
